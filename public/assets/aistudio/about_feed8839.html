@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Católica Consulting Linked</title>
+    <meta name="description" content="About Católica Consulting Linked (CCL) - The student-run consulting firm and Junior Enterprise of Católica-Lisbon. Strategic, financial and management consulting.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #FAFAFA;
+            color: #053B5A;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all 0.75s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header / Nav styles */
+        header#main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 8%;
+            background-color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #E2E8F0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+        }
+        .logo img {
+            height: 38px;
+            width: auto;
+            display: block;
+        }
+        .nav-content {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #053B5A;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.25s ease;
+            cursor: pointer;
+        }
+        .nav-links a:hover,
+        .nav-links a.current-page {
+            color: #0D7A66;
+            font-weight: 600;
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .lang-switch {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .lang-btn {
+            background: none;
+            border: 1px solid transparent;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            color: #52667A;
+            transition: all 0.2s ease;
+        }
+        .lang-btn.active {
+            background-color: #053B5A;
+            color: #FFFFFF;
+        }
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: #053B5A;
+            cursor: pointer;
+        }
+        .btn-primary {
+            display: inline-block;
+            background-color: #053B5A;
+            color: #FFFFFF;
+            padding: 10px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background-color 0.25s ease;
+        }
+        .btn-primary:hover {
+            background-color: #0D7A66;
+        }
+
+        
+    /* ==========================================================================
+       NEW ABOUT US PAGE — MODERN CONSULTING FIRM DESIGN SYSTEM
+       Primary: CCL Blue #053B5A | White & Light Grey | Accent & Fonts customizable
+       ========================================================================== */
+    :root {
+        /* Primary Brand Navy */
+        --ccl-blue: #053B5A;
+        --ccl-blue-dark: #032539;
+        --ccl-blue-card: #0A4366;
+        
+        /* [insert accent colour and fonts agreed with the design lead] */
+        --ccl-accent: #0D7A66;            /* Accent colour agreed with design lead */
+        --ccl-accent-hover: #12A58C;
+        --ccl-accent-light: #E6F3F0;
+        --ccl-font-heading: 'Montserrat', sans-serif; /* Heading font agreed with design lead */
+        --ccl-font-body: 'Inter', sans-serif;         /* Body font agreed with design lead */
+
+        /* Solid backgrounds & neutrals */
+        --ccl-white: #FFFFFF;
+        --ccl-light-grey: #F8FAFC;        /* Off-white / light grey background */
+        --ccl-light-grey-alt: #F1F5F9;    /* Subtle alternate grey background */
+        --ccl-border-light: #E2E8F0;      /* Minimal hairline border */
+        --ccl-border-dark: rgba(255, 255, 255, 0.12);
+        
+        /* Typography colors */
+        --ccl-text-dark: #053B5A;
+        --ccl-text-body: #475569;
+        --ccl-text-muted: #64748B;
+        --ccl-text-white: #FFFFFF;
+        --ccl-text-white-muted: rgba(255, 255, 255, 0.85);
+    }
+
+    /* --- 1. HERO SECTION (SOLID #053B5A, CENTRED, TYPOGRAPHY-LED) --- */
+    .about-hero-section {
+        background-color: var(--ccl-blue);
+        color: var(--ccl-white);
+        text-align: center;
+        padding: 130px 8% 120px;
+        position: relative;
+    }
+    .about-hero-container {
+        max-width: 960px;
+        margin: 0 auto;
+    }
+    .about-eyebrow {
+        display: inline-block;
+        font-family: var(--ccl-font-body);
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 3.5px;
+        color: var(--ccl-accent-light);
+        background: rgba(13, 122, 102, 0.25);
+        border: 1px solid rgba(13, 122, 102, 0.45);
+        padding: 6px 20px;
+        border-radius: 999px;
+        margin-bottom: 24px;
+    }
+    .about-hero-headline {
+        font-family: var(--ccl-font-heading);
+        font-size: clamp(2.4rem, 5vw, 4.2rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        color: var(--ccl-white);
+        margin: 0 auto 22px;
+        max-width: 900px;
+    }
+    .about-hero-subline {
+        font-family: var(--ccl-font-body);
+        font-size: clamp(1.1rem, 2vw, 1.35rem);
+        font-weight: 400;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.88);
+        max-width: 720px;
+        margin: 0 auto;
+    }
+    .about-hero-accent-bar {
+        width: 50px;
+        height: 3px;
+        background-color: var(--ccl-accent);
+        margin: 36px auto 0;
+        border-radius: 2px;
+    }
+
+    /* --- 2. WHO WE ARE (LIGHT BACKGROUND, 2 #053B5A CARDS) --- */
+    .about-who-section {
+        background-color: var(--ccl-light-grey);
+        padding: 110px 8%;
+    }
+    .about-who-container {
+        max-width: 1180px;
+        margin: 0 auto;
+    }
+    .about-who-header {
+        text-align: center;
+        max-width: 860px;
+        margin: 0 auto 60px;
+    }
+    .about-section-heading {
+        font-family: var(--ccl-font-heading);
+        font-size: clamp(2rem, 3.5vw, 2.75rem);
+        font-weight: 800;
+        color: var(--ccl-blue);
+        letter-spacing: -0.01em;
+        margin-bottom: 24px;
+        line-height: 1.2;
+    }
+    .about-who-lead {
+        font-family: var(--ccl-font-body);
+        font-size: 1.15rem;
+        line-height: 1.8;
+        color: var(--ccl-text-body);
+        margin: 0;
+    }
+    .about-cards-pair {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+        margin-top: 20px;
+    }
+    .about-blue-card {
+        background-color: var(--ccl-blue);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        padding: 48px 40px;
+        color: var(--ccl-white);
+        transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .about-blue-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(5, 59, 90, 0.25);
+        border-color: rgba(255, 255, 255, 0.3);
+    }
+    .about-blue-card .about-card-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+        color: var(--ccl-white);
+        flex-shrink: 0;
+    }
+    .about-blue-card .about-card-icon svg {
+        width: 28px;
+        height: 28px;
+    }
+    .about-card-title {
+        font-family: var(--ccl-font-heading);
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--ccl-white);
+        margin-bottom: 14px;
+        line-height: 1.3;
+    }
+    .about-card-desc {
+        font-family: var(--ccl-font-body);
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.88);
+        margin: 0;
+    }
+
+    /* --- 3. OUR VALUES (LIGHT BACKGROUND, 5 ITEMS, 2 COLUMNS ON MOBILE) --- */
+    .about-values-section {
+        background-color: var(--ccl-white);
+        padding: 110px 8%;
+        border-top: 1px solid var(--ccl-border-light);
+        border-bottom: 1px solid var(--ccl-border-light);
+    }
+    .about-values-container {
+        max-width: 1240px;
+        margin: 0 auto;
+    }
+    .about-values-header {
+        text-align: center;
+        margin-bottom: 64px;
+    }
+    .about-values-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 24px;
+    }
+    .about-value-item {
+        background-color: var(--ccl-light-grey);
+        border: 1px solid var(--ccl-border-light);
+        border-radius: 14px;
+        padding: 38px 22px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .about-value-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 32px rgba(5, 59, 90, 0.08);
+        border-color: var(--ccl-accent);
+    }
+    .about-value-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: rgba(5, 59, 90, 0.05);
+        border: 1px solid rgba(5, 59, 90, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        color: var(--ccl-blue);
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .about-value-item:hover .about-value-icon {
+        background: rgba(13, 122, 102, 0.1);
+        border-color: var(--ccl-accent);
+    }
+    .about-value-icon svg {
+        width: 28px;
+        height: 28px;
+    }
+    .about-value-title {
+        font-family: var(--ccl-font-heading);
+        font-size: 1.18rem;
+        font-weight: 700;
+        color: var(--ccl-blue);
+        margin: 0 0 10px 0;
+        line-height: 1.3;
+    }
+    .about-value-line {
+        font-family: var(--ccl-font-body);
+        font-size: 0.92rem;
+        line-height: 1.55;
+        color: var(--ccl-text-body);
+        margin: 0;
+    }
+
+    /* --- 4. WHY TRUST US (DARK #053B5A, 3 CARDS WITH ICON & ONE SENTENCE) --- */
+    .about-trust-section {
+        background-color: var(--ccl-blue);
+        color: var(--ccl-white);
+        padding: 120px 8%;
+    }
+    .about-trust-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    .about-trust-header {
+        text-align: center;
+        margin-bottom: 64px;
+    }
+    .about-trust-title {
+        font-family: var(--ccl-font-heading);
+        font-size: clamp(2rem, 3.5vw, 2.75rem);
+        font-weight: 800;
+        color: var(--ccl-white);
+        letter-spacing: -0.01em;
+        margin: 0;
+        line-height: 1.2;
+    }
+    .about-trust-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+    }
+    .about-trust-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        padding: 44px 34px;
+        transition: transform 0.35s ease, background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .about-trust-card:hover {
+        transform: translateY(-6px);
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.28);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .about-trust-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 22px;
+        color: var(--ccl-white);
+        flex-shrink: 0;
+    }
+    .about-trust-icon svg {
+        width: 28px;
+        height: 28px;
+    }
+    .about-trust-card-title {
+        font-family: var(--ccl-font-heading);
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--ccl-white);
+        margin: 0 0 12px 0;
+        line-height: 1.35;
+    }
+    .about-trust-card-desc {
+        font-family: var(--ccl-font-body);
+        font-size: 1.02rem;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.82);
+        margin: 0;
+    }
+
+    /* Anchor for the separate scroll-animated world map section below */
+    .about-map-section-hook {
+        width: 100%;
+        display: block;
+    }
+
+    
+    /* --- 5. OUR PORTFOLIO SECTION (WHITE BG, CONTINUOUS AUTO-SCROLL CAROUSEL) --- */
+    .about-portfolio-section {
+        background-color: var(--ccl-white);
+        padding: 110px 0 100px;
+        border-top: 1px solid var(--ccl-border-light);
+        position: relative;
+        overflow: hidden;
+    }
+    .about-portfolio-header {
+        text-align: center;
+        margin-bottom: 56px;
+        padding: 0 8%;
+    }
+    .about-portfolio-eyebrow {
+        display: inline-block;
+        font-family: var(--ccl-font-body);
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 3.5px;
+        color: var(--ccl-accent);
+        margin-bottom: 14px;
+    }
+    .about-carousel-container {
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+        padding: 18px 0;
+        /* Subtle side fading gradient masks for a refined consulting look */
+        mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+    .about-carousel-track {
+        display: flex;
+        width: max-content;
+        animation: aboutCarouselScroll 40s linear infinite;
+        will-change: transform;
+    }
+    /* Pauses on hover */
+    .about-carousel-container:hover .about-carousel-track {
+        animation-play-state: paused;
+    }
+    .about-carousel-group {
+        display: flex;
+        align-items: center;
+        gap: 52px;
+        padding-right: 52px;
+        flex-shrink: 0;
+    }
+    /* Each logo fits inside the same box (max height 48px, max width 140px), centred */
+    .about-logo-box {
+        width: 140px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .about-logo-box img {
+        max-width: 140px;
+        max-height: 48px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+        /* Logos in greyscale at 60% opacity */
+        filter: grayscale(100%);
+        opacity: 0.6;
+        transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+    }
+    /* Turning to full colour on hover */
+    .about-logo-box:hover img {
+        filter: grayscale(0%);
+        opacity: 1;
+        transform: scale(1.08);
+    }
+
+    @keyframes aboutCarouselScroll {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+
+    /* --- RESPONSIVENESS (MOBILE & TABLET) --- */
+    @media (max-width: 1024px) {
+        .about-values-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        .about-value-item:nth-child(4),
+        .about-value-item:nth-child(5) {
+            grid-column: span 1;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .about-hero-section {
+            padding: 90px 6% 80px;
+        }
+        .about-who-section,
+        .about-values-section,
+        .about-trust-section {
+            padding: 80px 6%;
+        }
+        .about-who-header,
+        .about-values-header,
+        .about-trust-header {
+            margin-bottom: 44px;
+        }
+        .about-cards-pair {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .about-blue-card {
+            padding: 36px 26px;
+        }
+        /* Mobile: 2 columns for Our Values as required */
+        .about-values-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .about-value-item {
+            padding: 28px 16px;
+        }
+        /* 5th item centered across both columns */
+        .about-value-item:last-child {
+            grid-column: 1 / -1;
+            max-width: 300px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .about-trust-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .about-trust-card {
+            padding: 36px 26px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .about-hero-section {
+            padding: 75px 5% 65px;
+        }
+        .about-eyebrow {
+            font-size: 0.78rem;
+            letter-spacing: 2.5px;
+            padding: 5px 14px;
+        }
+        .about-value-title {
+            font-size: 1.05rem;
+        }
+        .about-value-line {
+            font-size: 0.85rem;
+        }
+    }
+    
+
+        /* Footer */
+        .footer {
+            background-color: #053B5A;
+            color: #FFFFFF;
+            padding: 70px 8% 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 50px;
+        }
+        .footer-logo img {
+            height: 34px;
+            margin-bottom: 16px;
+        }
+        .footer-col p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            max-width: 320px;
+        }
+        .footer-col h4 {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            color: #FFFFFF;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color 0.2s ease;
+        }
+        .footer-col ul li a:hover {
+            color: #FFFFFF;
+        }
+        .footer-socials {
+            display: flex;
+            gap: 14px;
+            margin-top: 20px;
+        }
+        .footer-socials a {
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+        .footer-socials a:hover {
+            background: #0D7A66;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 900px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hamburger {
+                display: block;
+            }
+            .nav-content {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #FFFFFF;
+                flex-direction: column;
+                padding: 24px 8%;
+                display: none;
+                border-bottom: 1px solid #E2E8F0;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            }
+            .nav-content.active {
+                display: flex;
+            }
+            .nav-links {
+                flex-direction: column;
+                gap: 18px;
+                width: 100%;
+                align-items: flex-start;
+            }
+            .nav-actions {
+                width: 100%;
+                justify-content: space-between;
+                margin-top: 12px;
+            }
+        }
+        @media (max-width: 600px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    
+    /* Mobile carousel adjustment (smaller version) */
+    @media (max-width: 768px) {
+        .about-portfolio-section {
+            padding: 80px 0 70px;
+        }
+        .about-portfolio-header {
+            margin-bottom: 38px;
+            padding: 0 6%;
+        }
+        .about-carousel-container {
+            padding: 12px 0;
+            mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+        }
+        .about-carousel-track {
+            animation-duration: 28s;
+        }
+        .about-carousel-group {
+            gap: 32px;
+            padding-right: 32px;
+        }
+        .about-logo-box {
+            width: 105px;
+            height: 38px;
+        }
+        .about-logo-box img {
+            max-width: 105px;
+            max-height: 38px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .about-portfolio-section {
+            padding: 65px 0 55px;
+        }
+        .about-carousel-group {
+            gap: 22px;
+            padding-right: 22px;
+        }
+        .about-logo-box {
+            width: 88px;
+            height: 32px;
+        }
+        .about-logo-box img {
+            max-width: 88px;
+            max-height: 32px;
+        }
+    }
+
+    /* --- PERSISTENT FLOATING CONTACT BUTTON (MOBILE OPTIMIZED) --- */
+    .floating-contact-btn {
+        position: fixed;
+        right: calc(16px + env(safe-area-inset-right, 0px));
+        bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+        z-index: 9990;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 48px;
+        padding: 12px 20px;
+        background-color: #0D7A66;
+        color: #ffffff !important;
+        text-decoration: none;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.92rem;
+        font-weight: 600;
+        border-radius: 50px;
+        box-shadow: 0 6px 20px rgba(13, 122, 102, 0.38), 0 2px 6px rgba(0, 0, 0, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease, box-shadow 0.25s ease;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        cursor: pointer;
+    }
+
+    .floating-contact-btn:hover {
+        background-color: #12A58C;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 26px rgba(13, 122, 102, 0.48), 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .floating-contact-btn:active {
+        transform: scale(0.95);
+        background-color: #0b6756;
+        box-shadow: 0 4px 12px rgba(13, 122, 102, 0.3);
+    }
+
+    .floating-contact-btn i {
+        font-size: 1.15rem;
+        line-height: 1;
+    }
+
+    @media (max-width: 380px) {
+        .floating-contact-btn {
+            min-height: 44px;
+            padding: 10px 15px;
+            font-size: 0.85rem;
+            gap: 7px;
+            right: calc(12px + env(safe-area-inset-right, 0px));
+            bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        }
+        .floating-contact-btn i {
+            font-size: 1rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="main-header">
+        <a href="index.html#home" class="logo">
+            <img src="CCL_SHORT_COLOR.svg" alt="Católica Consulting Linked">
+        </a>
+        <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-content" id="navContent">
+            <ul class="nav-links">
+                <li><a href="about.html" class="current-page" data-i18n="nav-about">About Us</a></li>
+                <li><a href="index.html#services" data-i18n="nav-services">Services</a></li>
+                <li><a href="index.html#clients" data-i18n="nav-clients">Clients</a></li>
+                <li><a href="index.html#team" data-i18n="nav-team">Team</a></li>
+                <li><a href="index.html#careers" data-i18n="nav-careers">Careers</a></li>
+                <li><a href="index.html#contact" data-i18n="nav-contact">Contact Us</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="lang-switch">
+                    <button class="lang-btn" id="btn-pt" onclick="setLanguage('pt')">PT</button>
+                    <span>|</span>
+                    <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">EN</button>
+                </div>
+                <a href="index.html#contact" class="btn-primary" data-i18n="nav-join">Join Us</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN ABOUT US CONTENT -->
+    <main>
+    <section id="page-about" class="page">
+        
+        <!-- ================================================================= -->
+        <!-- 1. HERO SECTION (SOLID #053B5A, CENTRED, TYPOGRAPHY-LED)          -->
+        <!-- ================================================================= -->
+        <header class="about-hero-section">
+            <div class="about-hero-container reveal">
+                <span class="about-eyebrow" data-i18n="about-hero-eyebrow">ABOUT US</span>
+                <h1 class="about-hero-headline" data-i18n="about-hero-headline">Young Consultants, Fresh Solutions.</h1>
+                <p class="about-hero-subline" data-i18n="about-hero-subline">The student-run consulting firm and Junior Enterprise of Católica-Lisbon.</p>
+                <div class="about-hero-accent-bar" aria-hidden="true"></div>
+            </div>
+        </header>
+
+        <!-- ================================================================= -->
+        <!-- 2. WHO WE ARE (LIGHT BACKGROUND, 2 #053B5A CARDS)                 -->
+        <!-- ================================================================= -->
+        <section class="about-who-section">
+            <div class="about-who-container">
+                <div class="about-who-header reveal">
+                    <h2 class="about-section-heading" data-i18n="about-who-title">Who we are</h2>
+                    <p class="about-who-lead" data-i18n="about-who-desc">
+                        Católica Consulting Linked (CCL) brings together Católica-Lisbon’s brightest students to deliver strategic, financial and management consulting. We put the knowledge and skills developed at one of Europe’s top business schools to work on our clients’ real challenges, combining the rigour of a consulting firm with the fresh perspective of a new generation.
+                    </p>
+                </div>
+
+                <div class="about-cards-pair">
+                    <!-- Card 1: Our Mission -->
+                    <article class="about-blue-card reveal">
+                        <div class="about-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                            </svg>
+                        </div>
+                        <h3 class="about-card-title" data-i18n="about-mission-title">Our Mission</h3>
+                        <p class="about-card-desc" data-i18n="about-mission-desc">Develop skilled consultants by challenging Católica’s brightest minds to solve our clients’ real needs.</p>
+                    </article>
+
+                    <!-- Card 2: Our Vision -->
+                    <article class="about-blue-card reveal" style="transition-delay: 150ms;">
+                        <div class="about-card-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </div>
+                        <h3 class="about-card-title" data-i18n="about-vision-title">Our Vision</h3>
+                        <p class="about-card-desc" data-i18n="about-vision-desc">Grow CCL’s network in Portugal and abroad, and leave a lasting legacy in the academic community.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. OUR VALUES (LIGHT BACKGROUND, 5 ITEMS, 2 COLUMNS ON MOBILE)   -->
+        <!-- ================================================================= -->
+        <section class="about-values-section">
+            <div class="about-values-container">
+                <div class="about-values-header reveal">
+                    <h2 class="about-section-heading" data-i18n="about-values-title">Our values</h2>
+                </div>
+
+                <div class="about-values-grid">
+                    <!-- Value 1: Integrity -->
+                    <article class="about-value-item reveal">
+                        <div class="about-value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#053B5A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <polyline points="9 12 11 14 15 10"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="about-value-title" data-i18n="about-val-integrity-title">Integrity</h3>
+                        <p class="about-value-line" data-i18n="about-val-integrity-desc">Honest, transparent work in every project.</p>
+                    </article>
+
+                    <!-- Value 2: Dedication -->
+                    <article class="about-value-item reveal" style="transition-delay: 80ms;">
+                        <div class="about-value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#053B5A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="about-value-title" data-i18n="about-val-dedication-title">Dedication</h3>
+                        <p class="about-value-line" data-i18n="about-val-dedication-desc">Full commitment from start to finish.</p>
+                    </article>
+
+                    <!-- Value 3: Talent -->
+                    <article class="about-value-item reveal" style="transition-delay: 160ms;">
+                        <div class="about-value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#053B5A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </div>
+                        <h3 class="about-value-title" data-i18n="about-val-talent-title">Talent</h3>
+                        <p class="about-value-line" data-i18n="about-val-talent-desc">Teams built from Católica’s best students.</p>
+                    </article>
+
+                    <!-- Value 4: Quality -->
+                    <article class="about-value-item reveal" style="transition-delay: 240ms;">
+                        <div class="about-value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#053B5A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 3h12l4 6-10 13L2 9z"></path>
+                                <path d="M11 3 8 9l4 13 4-13-3-6"></path>
+                                <path d="M2 9h20"></path>
+                            </svg>
+                        </div>
+                        <h3 class="about-value-title" data-i18n="about-val-quality-title">Quality</h3>
+                        <p class="about-value-line" data-i18n="about-val-quality-desc">Rigorous, professional standards in every deliverable.</p>
+                    </article>
+
+                    <!-- Value 5: Distinction -->
+                    <article class="about-value-item reveal" style="transition-delay: 320ms;">
+                        <div class="about-value-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#053B5A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="6"></circle>
+                                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                            </svg>
+                        </div>
+                        <h3 class="about-value-title" data-i18n="about-val-distinction-title">Distinction</h3>
+                        <p class="about-value-line" data-i18n="about-val-distinction-desc">We aim to go beyond what is expected.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. WHY TRUST US (DARK #053B5A, 3 CARDS WITH ICON & ONE SENTENCE)  -->
+        <!-- ================================================================= -->
+        <section class="about-trust-section">
+            <div class="about-trust-container">
+                <div class="about-trust-header reveal">
+                    <h2 class="about-trust-title" data-i18n="about-trust-title">Why trust us</h2>
+                </div>
+
+                <div class="about-trust-grid">
+                    <!-- Card 1: Backed by Católica-Lisbon -->
+                    <article class="about-trust-card reveal">
+                        <div class="about-trust-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m4 6 8-4 8 4"></path>
+                                <path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"></path>
+                                <path d="M14 22v-4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v4"></path>
+                                <path d="M18 5v17"></path>
+                                <path d="M6 5v17"></path>
+                                <circle cx="12" cy="9" r="2"></circle>
+                            </svg>
+                        </div>
+                        <h3 class="about-trust-card-title" data-i18n="about-trust-1-title">Backed by Católica-Lisbon</h3>
+                        <p class="about-trust-card-desc" data-i18n="about-trust-1-desc">One of Europe’s leading business schools.</p>
+                    </article>
+
+                    <!-- Card 2: Guided by experience -->
+                    <article class="about-trust-card reveal" style="transition-delay: 150ms;">
+                        <div class="about-trust-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <h3 class="about-trust-card-title" data-i18n="about-trust-2-title">Guided by experience</h3>
+                        <p class="about-trust-card-desc" data-i18n="about-trust-2-desc">An Advisory Board of Católica-Lisbon professors and an active Alumni Council.</p>
+                    </article>
+
+                    <!-- Card 3: Run like a real firm -->
+                    <article class="about-trust-card reveal" style="transition-delay: 300ms;">
+                        <div class="about-trust-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                        </div>
+                        <h3 class="about-trust-card-title" data-i18n="about-trust-3-title">Run like a real firm</h3>
+                        <p class="about-trust-card-desc" data-i18n="about-trust-3-desc">A certified Junior Enterprise by JE Portugal, with its own General Assembly and Fiscal Council.</p>
+                    </article>
+                </div>
+            </div>
+        </section>        <!-- ================================================================= -->
+        <!-- 5. OUR PORTFOLIO (WHITE BACKGROUND, CONTINUOUS LOGO CAROUSEL)     -->
+        <!-- ================================================================= -->
+        <section class="about-portfolio-section">
+            <div class="about-portfolio-header reveal">
+                <span class="about-portfolio-eyebrow" data-i18n="about-portfolio-eyebrow">OUR PORTFOLIO</span>
+                <h2 class="about-section-heading" data-i18n="about-portfolio-title">Companies we’ve worked with</h2>
+            </div>
+
+            <!-- Continuous Infinite Auto-Scroll Logo Carousel (pauses on hover) -->
+            <div class="about-carousel-container" aria-label="Client logos carousel">
+                <div class="about-carousel-track">
+                    <!-- Set 1 (All 20 Client Logos) -->
+                    <div class="about-carousel-group">
+                        <div class="about-logo-box">
+                            <img src="client-bcg.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-bcg.svg';}" alt="Boston Consulting Group (BCG)" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-big.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-big.svg';}" alt="Banco BiG" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-bnp.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-bnp.svg';}" alt="BNP Paribas" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-compara-ja.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-compara-ja.svg';}" alt="ComparaJá" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-deloitte.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-deloitte.svg';}" alt="Deloitte" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-ey.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-ey.svg';}" alt="EY" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-jesap.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-jesap.svg';}" alt="Jesap" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-junior-enterprise-europe.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-junior-enterprise-europe.svg';}" alt="Junior Enterprises Europe" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-kearney.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-kearney.svg';}" alt="Kearney" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-move.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-move.svg';}" alt="MOVE" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-nims.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-nims.svg';}" alt="NIMS" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-novobanco.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-novobanco.svg';}" alt="novobanco" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-oceanario.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-oceanario.svg';}" alt="Oceanário de Lisboa" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-pestana.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-pestana.svg';}" alt="Pestana Hotel Group" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-santa-maria.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-santa-maria.svg';}" alt="Hospital de Santa Maria" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-startup-lisboa.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-startup-lisboa.svg';}" alt="Startup Lisboa" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-timestamp.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-timestamp.svg';}" alt="Timestamp" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-unicorn-factory-lisboa.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-unicorn-factory-lisboa.svg';}" alt="Unicorn Factory Lisboa" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-volkswagen.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-volkswagen.svg';}" alt="Volkswagen" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-winestone.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-winestone.svg';}" alt="Winestone" loading="lazy">
+                        </div>
+                    </div>
+
+                    <!-- Set 2 (Identical duplicate for seamless 100% infinite loop) -->
+                    <div class="about-carousel-group" aria-hidden="true">
+                        <div class="about-logo-box">
+                            <img src="client-bcg.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-bcg.svg';}" alt="Boston Consulting Group (BCG)" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-big.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-big.svg';}" alt="Banco BiG" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-bnp.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-bnp.svg';}" alt="BNP Paribas" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-compara-ja.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-compara-ja.svg';}" alt="ComparaJá" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-deloitte.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-deloitte.svg';}" alt="Deloitte" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-ey.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-ey.svg';}" alt="EY" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-jesap.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-jesap.svg';}" alt="Jesap" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-junior-enterprise-europe.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-junior-enterprise-europe.svg';}" alt="Junior Enterprises Europe" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-kearney.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-kearney.svg';}" alt="Kearney" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-move.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-move.svg';}" alt="MOVE" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-nims.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-nims.svg';}" alt="NIMS" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-novobanco.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-novobanco.svg';}" alt="novobanco" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-oceanario.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-oceanario.svg';}" alt="Oceanário de Lisboa" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-pestana.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-pestana.svg';}" alt="Pestana Hotel Group" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-santa-maria.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-santa-maria.svg';}" alt="Hospital de Santa Maria" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-startup-lisboa.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-startup-lisboa.svg';}" alt="Startup Lisboa" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-timestamp.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-timestamp.svg';}" alt="Timestamp" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-unicorn-factory-lisboa.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-unicorn-factory-lisboa.svg';}" alt="Unicorn Factory Lisboa" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-volkswagen.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-volkswagen.svg';}" alt="Volkswagen" loading="lazy">
+                        </div>
+                        <div class="about-logo-box">
+                            <img src="client-winestone.svg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='public/logos/client-winestone.svg';}" alt="Winestone" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SEPARATE SCROLL-ANIMATED WORLD MAP SECTION SITS HERE                      -->
+        <!-- Note: Per specification, the About Us page above sits directly above      -->
+        <!-- the separate scroll-animated world map section and omits statistics.      -->
+        <!-- ========================================================================= -->
+        <div id="about-world-map-section" class="about-map-section-hook">
+            <!-- Scroll-animated world map section hooks directly here -->
+        </div>
+
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+    <div class="footer-content">
+        <div class="footer-col">
+            <a onclick="switchPage('page-home')" style="cursor:pointer;" class="footer-logo"><img src="CCL_SHORT_WHITE.svg" loading="lazy" alt="Católica Consulting Linked"></a>
+            <p data-i18n="ft-desc">Católica Lisbon's gateway to real consulting. Young consultants delivering fresh solutions to real businesses.</p>
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/catolicaconsultinglinked" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/company/catolicaconsultinglinked" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4 data-i18n="ft-contact">Contact Info</h4>
+            
+            <div class="footer-contact-item">
+                <a onclick="copyAddress()" class="interactive-icon" title="Click to copy address">
+                    <i class="fas fa-map-marker-alt" id="address-icon"></i>
+                </a>
+                <a href="https://maps.google.com/?q=Universidade+Católica+Portuguesa,+Palma+de+Cima,+Lisboa" target="_blank" class="interactive-text" data-i18n="ft-address">Palma de Cima,<br>1649-023 Lisboa, Portugal</a>
+            </div>
+            
+            <div class="footer-contact-item">
+                <a onclick="copyEmail()" class="interactive-icon" title="Click to copy email">
+                    <i class="fas fa-envelope" id="email-icon"></i>
+                </a>
+                <a href="mailto:geral@catolicaconsultinglinked.pt" class="interactive-text">geral@catolicaconsultinglinked.pt</a>
+            </div>
+
+            <div class="footer-contact-item">
+                <a onclick="copyPhone()" class="interactive-icon" title="Click to copy phone">
+                    <i class="fas fa-phone" id="phone-icon"></i>
+                </a>
+                <span id="phone-text" class="interactive-text" onclick="copyPhone()" title="Click to copy phone">+351 912 345 678</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p data-i18n="ft-rights">© 2026 Católica Consulting Linked. All rights reserved.</p>
+    </div>
+</footer>
+
+    <!-- Persistent Floating Contact Button (Visible on all pages when scrolling) -->
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdk0Da0hwfDH79RTZyc6tltWY4fGeGTzYFNgucbnxkag4ScfQ/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="floating-contact-btn" id="floating-contact-btn" aria-label="Contact Us">
+        <i class="fas fa-comment-dots" aria-hidden="true"></i>
+        <span data-i18n="contact-us-btn">Contact Us</span>
+    </a>
+
+    <script>
+        const translations = {
+            en: {
+                "nav-about": "About Us",
+                "nav-services": "Services",
+                "nav-clients": "Clients",
+                "nav-team": "Team",
+                "nav-careers": "Careers",
+                "nav-contact": "Contact Us",
+                "nav-join": "Join Us",
+                "contact-us-btn": "Contact Us",
+                "ft-desc": "Católica Lisbon's gateway to real consulting. Young consultants delivering fresh solutions to real businesses.",
+                "ft-contact": "Contact Info",
+                "ft-address": "Palma de Cima,<br>1649-023 Lisboa, Portugal",
+                "ft-rights": "© 2026 Católica Consulting Linked. All rights reserved.",
+                
+                "about-hero-eyebrow": "ABOUT US",
+                "about-hero-headline": "Young Consultants, Fresh Solutions.",
+                "about-hero-subline": "The student-run consulting firm and Junior Enterprise of Católica-Lisbon.",
+                "about-who-title": "Who we are",
+                "about-who-desc": "Católica Consulting Linked (CCL) brings together Católica-Lisbon’s brightest students to deliver strategic, financial and management consulting. We put the knowledge and skills developed at one of Europe’s top business schools to work on our clients’ real challenges, combining the rigour of a consulting firm with the fresh perspective of a new generation.",
+                "about-mission-title": "Our Mission",
+                "about-mission-desc": "Develop skilled consultants by challenging Católica’s brightest minds to solve our clients’ real needs.",
+                "about-vision-title": "Our Vision",
+                "about-vision-desc": "Grow CCL’s network in Portugal and abroad, and leave a lasting legacy in the academic community.",
+                "about-values-title": "Our values",
+                "about-val-integrity-title": "Integrity",
+                "about-val-integrity-desc": "Honest, transparent work in every project.",
+                "about-val-dedication-title": "Dedication",
+                "about-val-dedication-desc": "Full commitment from start to finish.",
+                "about-val-talent-title": "Talent",
+                "about-val-talent-desc": "Teams built from Católica’s best students.",
+                "about-val-quality-title": "Quality",
+                "about-val-quality-desc": "Rigorous, professional standards in every deliverable.",
+                "about-val-distinction-title": "Distinction",
+                "about-val-distinction-desc": "We aim to go beyond what is expected.",
+                "about-trust-title": "Why trust us",
+                "about-trust-1-title": "Backed by Católica-Lisbon",
+                "about-trust-1-desc": "One of Europe’s leading business schools.",
+                "about-trust-2-title": "Guided by experience",
+                "about-trust-2-desc": "An Advisory Board of Católica-Lisbon professors and an active Alumni Council.",
+                "about-trust-3-title": "Run like a real firm",
+                "about-trust-3-desc": "A certified Junior Enterprise by JE Portugal, with its own General Assembly and Fiscal Council.",
+                "about-portfolio-eyebrow": "OUR PORTFOLIO",
+                "about-portfolio-title": "Companies we’ve worked with"
+            },
+            pt: {
+                "nav-about": "Sobre Nós",
+                "nav-services": "Serviços",
+                "nav-clients": "Clientes",
+                "nav-team": "Equipa",
+                "nav-careers": "Carreiras",
+                "nav-contact": "Contactos",
+                "nav-join": "Junta-te a Nós",
+                "contact-us-btn": "Contacte-nos",
+                "ft-desc": "A porta de entrada da Católica Lisbon para a consultoria real. Jovens consultores a entregar soluções inovadoras.",
+                "ft-contact": "Contactos",
+                "ft-address": "Palma de Cima,<br>1649-023 Lisboa, Portugal",
+                "ft-rights": "© 2026 Católica Consulting Linked. Todos os direitos reservados.",
+                
+                "about-hero-eyebrow": "SOBRE NÓS",
+                "about-hero-headline": "Jovens Consultores, Soluções Inovadoras.",
+                "about-hero-subline": "A consultora júnior gerida por estudantes da Católica-Lisbon.",
+                "about-who-title": "Quem somos",
+                "about-who-desc": "A Católica Consulting Linked (CCL) reúne os estudantes de topo da Católica-Lisbon para prestar serviços de consultoria estratégica, financeira e de gestão. Colocamos o conhecimento e as competências desenvolvidas numa das melhores escolas de negócios da Europa ao serviço dos desafios reais dos nossos clientes, combinando o rigor de uma consultora com a perspetiva inovadora de uma nova geração.",
+                "about-mission-title": "A Nossa Missão",
+                "about-mission-desc": "Desenvolver consultores qualificados ao desafiar os estudantes mais brilhantes da Católica a resolver as necessidades reais dos nossos clientes.",
+                "about-vision-title": "A Nossa Visão",
+                "about-vision-desc": "Expandir a rede da CCL em Portugal e no estrangeiro, deixando um legado duradouro na comunidade académica.",
+                "about-values-title": "Os nossos valores",
+                "about-val-integrity-title": "Integridade",
+                "about-val-integrity-desc": "Trabalho honesto e transparente em cada projeto.",
+                "about-val-dedication-title": "Dedicação",
+                "about-val-dedication-desc": "Compromisso total do início ao fim.",
+                "about-val-talent-title": "Talento",
+                "about-val-talent-desc": "Equipas formadas pelos melhores estudantes da Católica.",
+                "about-val-quality-title": "Qualidade",
+                "about-val-quality-desc": "Padrões rigorosos e profissionais em todas as entregas.",
+                "about-val-distinction-title": "Distinção",
+                "about-val-distinction-desc": "Superamos as expectativas em tudo o que fazemos.",
+                "about-trust-title": "Porquê confiar em nós",
+                "about-trust-1-title": "Apoiados pela Católica-Lisbon",
+                "about-trust-1-desc": "Uma das principais escolas de negócios da Europa.",
+                "about-trust-2-title": "Guiados pela experiência",
+                "about-trust-2-desc": "Um Advisory Board de professores da Católica-Lisbon e um Conselho de Alumni ativo.",
+                "about-trust-3-title": "Gerida como uma consultora real",
+                "about-trust-3-desc": "Uma Júnior Empresa certificada pela JE Portugal, com Assembleia Geral e Conselho Fiscal próprios.",
+            "about-portfolio-eyebrow": "O NOSSO PORTFÓLIO",
+            "about-portfolio-title": "Empresas com quem trabalhamos"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
+            document.documentElement.lang = lang;
+        }
+
+        // Mobile Menu
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navContent = document.getElementById('navContent');
+        if (hamburgerBtn && navContent) {
+            hamburgerBtn.addEventListener('click', () => {
+                navContent.classList.toggle('active');
+            });
+        }
+
+        // IntersectionObserver for scroll reveals
+        function initScrollReveals() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px 40px 0px' });
+
+            reveals.forEach(r => observer.observe(r));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initScrollReveals();
+        });
+    
+        // Logo Fallback Resolver: Ensures marquee client logos always load
+        document.querySelectorAll('.about-logo-box img').forEach(function(img) {
+            img.addEventListener('error', function() {
+                var file = this.getAttribute('src').split('/').pop();
+                var currentAttempt = parseInt(this.dataset.tryIdx || '0', 10);
+                var paths = [file, 'public/logos/' + file, 'ccl-logos/' + file, 'assets/' + file];
+                if (currentAttempt < paths.length) {
+                    this.dataset.tryIdx = currentAttempt + 1;
+                    this.src = paths[currentAttempt];
+                }
+            });
+        });
+</script>
+</body>
+</html>

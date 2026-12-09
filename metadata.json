@@ -1,0 +1,6 @@
+{
+  "name": "Católica Consulting Linked (CCL)",
+  "description": "Official website for Católica Consulting Linked — Young Consultants, Fresh Solutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
