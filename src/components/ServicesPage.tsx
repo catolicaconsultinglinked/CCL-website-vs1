@@ -23,47 +23,47 @@ type HeroClientLogo = {
 const HERO_CLIENT_LOGOS: HeroClientLogo[] = [
   {
     name: 'Pestana Hotel Group',
-    src: '/assets/aistudio/client-pestana_d5bff0be.svg',
+    src: `${import.meta.env.BASE_URL}assets/aistudio/client-pestana_d5bff0be.svg`,
     className: 'h-7 sm:h-8 w-auto max-w-[92px]',
   },
   {
     name: 'Gesbanha',
-    src: '/assets/aistudio/client-gesbanha.png',
+    src: `${import.meta.env.BASE_URL}assets/aistudio/client-gesbanha.png`,
     className: 'h-3.5 sm:h-4 w-auto max-w-[108px]',
   },
   {
     name: 'ComparaJá',
-    src: '/assets/aistudio/client-compara-ja_088fe63e.svg',
+    src: `${import.meta.env.BASE_URL}assets/aistudio/client-compara-ja_088fe63e.svg`,
     className: 'h-4 sm:h-[18px] w-auto max-w-[105px]',
   },
   {
     name: 'timestamp',
-    src: '/assets/aistudio/client-timestamp_12438a3e.svg',
+    src: `${import.meta.env.BASE_URL}assets/aistudio/client-timestamp_12438a3e.svg`,
     className: 'h-3.5 sm:h-4 w-auto max-w-[96px]',
   },
   {
     name: 'Winestone Group',
-    src: '/assets/aistudio/client-winestone_ac59b81f.svg',
+    src: `${import.meta.env.BASE_URL}assets/aistudio/client-winestone_ac59b81f.svg`,
     className: 'h-7 sm:h-8 w-auto max-w-[94px]',
   },
   {
     name: 'Covengy Renewables',
-    src: '/assets/aistudio/client-covengy.png',
+    src: `${import.meta.env.BASE_URL}assets/aistudio/client-covengy.png`,
     className: 'h-6 sm:h-7 w-auto max-w-[108px]',
   },
   {
     name: 'novobanco',
-    src: '/assets/aistudio/client-novobanco_5f5750d5.svg',
+    src: `${import.meta.env.BASE_URL}assets/aistudio/client-novobanco_5f5750d5.svg`,
     className: 'h-3.5 sm:h-4 w-auto max-w-[104px]',
   },
   {
     name: 'Emma.',
-    src: '/assets/aistudio/client-emma.png',
+    src: `${import.meta.env.BASE_URL}assets/aistudio/client-emma.png`,
     className: 'h-4 sm:h-5 w-auto max-w-[82px]',
   },
   {
     name: 'granter',
-    src: '/assets/aistudio/client-granter.png',
+    src: `${import.meta.env.BASE_URL}assets/aistudio/client-granter.png`,
     className: 'h-4 sm:h-5 w-auto max-w-[92px]',
   },
 ];
@@ -119,7 +119,7 @@ const SERVICES: ServiceItem[] = [
     ),
     example: {
       companyName: 'Pestana Hotel Group',
-      logoSrc: '/assets/aistudio/client-pestana_d5bff0be.svg',
+      logoSrc: `${import.meta.env.BASE_URL}assets/aistudio/client-pestana_d5bff0be.svg`,
       logoAlt: 'Pestana Hotel Group',
       logoClassName: 'h-16 sm:h-20 w-auto object-contain',
       pointsEn: [
@@ -158,7 +158,7 @@ const SERVICES: ServiceItem[] = [
     ),
     example: {
       companyName: 'novobanco',
-      logoSrc: '/assets/aistudio/client-novobanco_5f5750d5.svg',
+      logoSrc: `${import.meta.env.BASE_URL}assets/aistudio/client-novobanco_5f5750d5.svg`,
       logoAlt: 'novobanco',
       logoClassName: 'h-9 sm:h-11 w-auto object-contain',
       pointsEn: [
@@ -199,7 +199,7 @@ const SERVICES: ServiceItem[] = [
     ),
     example: {
       companyName: 'Emma.',
-      logoSrc: '/assets/aistudio/client-emma.png',
+      logoSrc: `${import.meta.env.BASE_URL}assets/aistudio/client-emma.png`,
       logoAlt: 'Emma.',
       logoClassName: 'h-11 sm:h-14 w-auto object-contain',
       pointsEn: [

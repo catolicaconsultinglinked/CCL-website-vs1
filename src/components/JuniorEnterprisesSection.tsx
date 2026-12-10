@@ -2,7 +2,7 @@ import { useLanguage, type Language } from '../context/LanguageContext';
 import { JuniorEnterprisesScrollMap } from './JuniorEnterprisesScrollMap';
 
 const JE_PORTUGAL_LOGO_SRC =
-  '/assets/aistudio/client-junior-enterprise-europe_1768eb29.svg';
+  `${import.meta.env.BASE_URL}assets/aistudio/client-junior-enterprise-europe_1768eb29.svg`;
 
 export function JuniorEnterprisesSection({ lang: langProp }: { lang?: Language } = {}) {
   const { lang: contextLang } = useLanguage();

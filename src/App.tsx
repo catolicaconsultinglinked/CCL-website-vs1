@@ -115,7 +115,7 @@ const PRESIDENT: MemberProfileData = {
   titlePt: 'Presidente',
   location: 'Católica Consulting Linked',
   email: 'geral@catolicaconsultinglinked.pt',
-  photo: '/assets/aistudio/image_f15cefad.png',
+  photo: `${import.meta.env.BASE_URL}assets/aistudio/image_f15cefad.png`,
   photoClassName: 'object-[50%_18%] scale-[1.28] origin-[50%_18%]',
   linkedinUrl: 'https://www.linkedin.com/in/jo%C3%A3o-fialho-henriques/',
   bio: [
@@ -132,7 +132,7 @@ const VICE_PRESIDENTS: MemberProfileData[] = [
     title: 'Internal Vice-President',
     titlePt: 'Vice-Presidente Interna',
     location: 'Católica Consulting Linked',
-    photo: '/assets/aistudio/image_8b0d4e3d.png',
+    photo: `${import.meta.env.BASE_URL}assets/aistudio/image_8b0d4e3d.png`,
     photoClassName: 'object-[49%_21%] scale-[1.35] origin-[49%_21%]',
     linkedinUrl: 'https://www.linkedin.com/in/carolina-requicha-85b658386/',
     bio: [
@@ -146,7 +146,7 @@ const VICE_PRESIDENTS: MemberProfileData[] = [
     title: 'External Vice-President',
     titlePt: 'Vice-Presidente Externa',
     location: 'Católica Consulting Linked',
-    photo: '/assets/aistudio/image_5fde03d2.png',
+    photo: `${import.meta.env.BASE_URL}assets/aistudio/image_5fde03d2.png`,
     photoClassName: 'object-[48%_20%] scale-[1.35] origin-[48%_20%]',
     linkedinUrl: 'https://www.linkedin.com/in/in%C3%AAs-proen%C3%A7a-4232802a0/',
     bio: [
@@ -166,7 +166,7 @@ const DEPARTMENT_LEADERS: DepartmentLeader[] = [
     department: 'Marketing & Communication',
     departmentPt: 'Marketing e Comunicação',
     location: 'Católica Consulting Linked',
-    photo: '/assets/aistudio/image_d5891adc.png',
+    photo: `${import.meta.env.BASE_URL}assets/aistudio/image_d5891adc.png`,
     photoClassName: 'object-[49%_22%] scale-[1.32] origin-[49%_22%]',
     linkedinUrl: 'https://www.linkedin.com/in/m%C3%B3nica-pardal-melo-332886386/',
     bio: [
@@ -183,7 +183,7 @@ const DEPARTMENT_LEADERS: DepartmentLeader[] = [
     department: 'Operations & Quality',
     departmentPt: 'Operações e Qualidade',
     location: 'Católica Consulting Linked',
-    photo: '/assets/aistudio/image_081cff2f.png',
+    photo: `${import.meta.env.BASE_URL}assets/aistudio/image_081cff2f.png`,
     photoClassName: 'object-[50%_18%] scale-[1.32] origin-[50%_18%]',
     linkedinUrl: 'https://www.linkedin.com/in/afonso-fernandes-11480a399/',
     bio: [
@@ -199,7 +199,7 @@ const DEPARTMENT_LEADERS: DepartmentLeader[] = [
     department: 'Finance & Commercial',
     departmentPt: 'Finanças e Comercial',
     location: 'Católica Consulting Linked',
-    photo: '/assets/aistudio/image_bcfb569c.png',
+    photo: `${import.meta.env.BASE_URL}assets/aistudio/image_bcfb569c.png`,
     photoClassName: 'object-[49%_19%] scale-[1.32] origin-[49%_19%]',
     linkedinUrl: 'https://www.linkedin.com/in/tiago-guerra-63a4b6327/',
     bio: [
@@ -216,7 +216,7 @@ const DEPARTMENT_LEADERS: DepartmentLeader[] = [
     department: 'Human Resources',
     departmentPt: 'Recursos Humanos',
     location: 'Católica Consulting Linked',
-    photo: '/assets/aistudio/image_5314ab66.png',
+    photo: `${import.meta.env.BASE_URL}assets/aistudio/image_5314ab66.png`,
     photoClassName: 'object-[50%_20%] scale-[1.32] origin-[50%_20%]',
     linkedinUrl: 'https://www.linkedin.com/in/isabel-cordovil-garcia-1408033a6/',
     bio: [
@@ -240,12 +240,12 @@ const MEMBER_PROFILES_BY_SLUG: Record<string, MemberProfileData> =
   Object.fromEntries(ORDERED_MEMBER_PROFILES.map((member) => [member.slug, member]));
 
 const PARTNER_LOGOS = [
-  { src: '/assets/aistudio/client-bcg_6186060d.svg', alt: 'BCG' },
-  { src: '/assets/aistudio/client-bnp_bd3b4b03.svg', alt: 'BNP Paribas' },
-  { src: '/assets/aistudio/client-ey_3a56b88e.svg', alt: 'EY' },
-  { src: '/assets/aistudio/client-deloitte_a4aece78.svg', alt: 'Deloitte' },
+  { src: `${import.meta.env.BASE_URL}assets/aistudio/client-bcg_6186060d.svg`, alt: 'BCG' },
+  { src: `${import.meta.env.BASE_URL}assets/aistudio/client-bnp_bd3b4b03.svg`, alt: 'BNP Paribas' },
+  { src: `${import.meta.env.BASE_URL}assets/aistudio/client-ey_3a56b88e.svg`, alt: 'EY' },
+  { src: `${import.meta.env.BASE_URL}assets/aistudio/client-deloitte_a4aece78.svg`, alt: 'Deloitte' },
   {
-    src: '/assets/aistudio/client-unicorn-factory-lisboa_89ee3a06.svg',
+    src: `${import.meta.env.BASE_URL}assets/aistudio/client-unicorn-factory-lisboa_89ee3a06.svg`,
     alt: 'Unicorn Factory Lisboa',
   },
 ];

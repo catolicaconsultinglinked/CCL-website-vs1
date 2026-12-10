@@ -31,7 +31,7 @@ export const MEMBER_PROFILES: Record<MemberSlug, MemberProfile> = {
     rolePt: 'Presidente',
     departmentEn: 'Executive Board · Católica Consulting Linked',
     departmentPt: 'Presidência · Católica Consulting Linked',
-    photo: '/assets/aistudio/image_f15cefad.png',
+    photo: `${import.meta.env.BASE_URL}assets/aistudio/image_f15cefad.png`,
     photoClassName: 'object-[50%_18%] scale-[1.28] origin-[50%_18%]',
     linkedinUrl: 'https://www.linkedin.com/in/jo%C3%A3o-fialho-henriques/',
     bioEn:

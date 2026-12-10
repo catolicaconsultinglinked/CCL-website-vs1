@@ -1,6 +1,6 @@
 import { CLIENTS, type ClientId } from '../data/clients';
 
-const CCL_REAL_LOGO_SRC = '/assets/aistudio/catolicaconsultinglinked_logo_46ffbe0c.jpeg';
+const CCL_REAL_LOGO_SRC = `${import.meta.env.BASE_URL}assets/aistudio/catolicaconsultinglinked_logo_46ffbe0c.jpeg`;
 
 /**
  * Official Católica Consulting Linked (CCL) logo image.

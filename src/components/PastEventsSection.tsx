@@ -16,7 +16,7 @@ export const events: PastEvent[] = [
   {
     title: 'JE Day',
     text: 'Junior Enterprises World Day',
-    image: '/assets/aistudio/JE_DAY_8b2d6ce5.jpeg',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/JE_DAY_8b2d6ce5.jpeg`,
     description: [
       'On 4 December 2026, CCL was well represented at JE Day, the Junior Enterprises World Day, held at the Ordem dos Contabilistas Certificados in Lisbon.',
       'The afternoon brought together the Portuguese Junior Enterprise movement for a programme that included the "Stepping In" session, the roundtable "The Next Frontier: Where Youth, Innovation and Leadership Meet" and the presentation of the national campaign "Talento em Movimento", followed by networking with other Junior Enterprises.',
@@ -26,7 +26,7 @@ export const events: PastEvent[] = [
   {
     title: 'BCG x CCL',
     text: 'Project Management Workshop',
-    image: '/assets/aistudio/BCG_7bc49a27.jpeg',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/BCG_7bc49a27.jpeg`,
     description: [
       "On 2 December 2026, more than 25 CCL members visited BCG's Lisbon office for an exclusive Project Management workshop.",
       'BCG professionals shared how projects are managed in practice at one of the world\'s leading strategy consultancies, followed by a Q&A session and networking, where our members had the chance to ask questions and get to know the BCG team.',
@@ -36,7 +36,7 @@ export const events: PastEvent[] = [
   {
     title: 'BNP Paribas x CCL',
     text: 'Office Visit + Workshop',
-    image: '/assets/aistudio/BNP_Paribas_12feacc2.jpeg',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/BNP_Paribas_12feacc2.jpeg`,
     description: [
       'On 28 October 2026, a group of CCL members visited the BNP Paribas offices to take part in a Consulting Challenge.',
       'During the session, members worked on a business case together with BNP Paribas professionals, putting their problem-solving and teamwork skills into practice in a corporate setting.',
