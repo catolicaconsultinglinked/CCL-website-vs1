@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/CCL-website-vs1/',
     plugins: [
       react(),
       tailwindcss(),
